@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milica Stanisic — AI evaluation &amp; QA automation</title>
+<meta name="description" content="Milica Stanisic — QA automation engineer (8+ years) moving into AI evaluation. Evals of AI-generated Playwright tests, LLM-as-judge, test automation. Remote, Valencia.">
+<meta property="og:title" content="Milica Stanisic — I break AI so your users can trust it.">
+<meta property="og:description" content="Milica Stanisic — QA automation engineer (8+ years) moving into AI evaluation. Evals of AI-generated Playwright tests, LLM-as-judge, test automation. Remote, Valencia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='18' ry='20' fill='%23FF4F9A' stroke='%23161616' stroke-width='4'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF4E0}
+a{color:#161616}a:hover{color:#3A3AF4}
+.btn{transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #161616 !important}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #161616 !important}
+a:focus-visible,button:focus-visible{outline:3px solid #3A3AF4;outline-offset:3px}
+.dark a:focus-visible,.dark button:focus-visible{outline-color:#C6F432}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.mq{animation:slide 28s linear infinite}
+.band:hover .mq,.band:focus-within .mq{animation-play-state:paused}
+.bug:hover{animation:wiggle .5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mq,.bug:hover{animation:none}.btn{transition:none}}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #FFF4E0; color: #161616; font-family: 'Bricolage Grotesque', system-ui, sans-serif; overflow: hidden">
+
+<nav style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#top" style="text-decoration: none; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 18px; background: #C6F432; border: 3px solid #161616; border-radius: 999px; padding: 8px 18px; box-shadow: 4px 4px 0 #161616; transform: rotate(-2deg)">milica_</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: 'Space Mono', monospace; font-size: 15px">
+<a href="#projects" style="padding: 12px 10px">evals</a>
+<a href="#background" style="padding: 12px 10px">background</a>
+<a href="#contact" class="btn" style="text-decoration: none; background: #161616; color: #FFF4E0; padding: 12px 20px; border-radius: 12px; font-weight: 700; margin-left: 8px; box-shadow: 4px 4px 0 #FF4F9A">hire me →</a>
+</div>
+</nav>
+
+<header id="top" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<span style="align-self: flex-start; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; background: #FF4F9A; border: 3px solid #161616; padding: 8px 14px; border-radius: 10px; transform: rotate(-1.5deg)">QA Automation → AI Evaluation · Valencia · Remote</span>
+<h1 style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.03em">I break AI so your users can <span style="background: #C6F432; padding: 0 12px; border-radius: 14px; display: inline-block; transform: rotate(-2deg); border: 3px solid #161616">trust it.</span></h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 580px; font-weight: 500">8+ years as a QA automation engineer, catching bugs before they reach production. Now I point that instinct at AI, where the question is not "does it run?" but "can we trust it?"</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#projects" class="btn" style="text-decoration: none; font-weight: 800; font-size: 18px; background: #3A3AF4; color: #FFFFFF; border: 3px solid #161616; border-radius: 14px; padding: 16px 26px; box-shadow: 6px 6px 0 #161616">See my evals</a>
+<a href="mailto:stanisic.milica7@gmail.com" class="btn" style="text-decoration: none; font-weight: 800; font-size: 18px; background: #FFFFFF; border: 3px solid #161616; border-radius: 14px; padding: 16px 26px; box-shadow: 6px 6px 0 #161616">Say ¡hola!</a>
+</div>
+<span style="font-family: 'Space Mono', monospace; font-size: 14px">Remote only · EU time zone · contractor-ready (B2B)</span>
+</div>
+
+<div class="dark" style="flex: 1 1 400px; min-width: 0; position: relative">
+<svg id="bug" class="bug" aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" style="position: absolute; top: -46px; right: 8px; z-index: 2; transition: transform .4s; transform: none"><g stroke="#161616" stroke-width="3" fill="none" stroke-linecap="round"><path d="M22 18l-6-8M42 18l6-8M14 30H4M50 30h10M14 42l-8 6M50 42l8 6"/></g><ellipse cx="32" cy="36" rx="18" ry="20" fill="#FF4F9A" stroke="#161616" stroke-width="3"/><circle cx="32" cy="17" r="8" fill="#161616"/><path d="M32 18v38" stroke="#161616" stroke-width="3"/><circle cx="24" cy="34" r="3.5" fill="#161616"/><circle cx="40" cy="44" r="3.5" fill="#161616"/><circle cx="25" cy="47" r="2.5" fill="#161616"/></svg>
+<div style="background: #161616; color: #FFF4E0; border: 3px solid #161616; border-radius: 22px; box-shadow: 10px 10px 0 #FF4F9A; font-family: 'Space Mono', monospace; overflow: hidden; transform: rotate(1.5deg)">
+<div style="display: flex; gap: 8px; align-items: center; padding: 14px 18px; border-bottom: 2px solid #3a3a3a">
+<span style="width: 13px; height: 13px; border-radius: 50%; background: #FF4F9A"></span><span style="width: 13px; height: 13px; border-radius: 50%; background: #FFC53D"></span><span style="width: 13px; height: 13px; border-radius: 50%; background: #C6F432"></span>
+<span style="margin-left: 10px; font-size: 14px; color: #BDBDBD">milica.spec.ts</span>
+</div>
+<div style="padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.45">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span class="mark" style="flex: 0 0 auto; font-weight: 700; min-width: 64px; color: #8A8A8A">○ ····</span>
+<span>optimizes the release process</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span class="mark" style="flex: 0 0 auto; font-weight: 700; min-width: 64px; color: #8A8A8A">○ ····</span>
+<span>hunts down flaky tests</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span class="mark" style="flex: 0 0 auto; font-weight: 700; min-width: 64px; color: #8A8A8A">○ ····</span>
+<span>measures &amp; grows test coverage</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span class="mark" style="flex: 0 0 auto; font-weight: 700; min-width: 64px; color: #8A8A8A">○ ····</span>
+<span>evaluates AI-generated tests</span>
+</div>
+<div style="border-top: 2px dashed #3a3a3a; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span id="summary" aria-live="polite" style="color: #BDBDBD; font-weight: 700">4 tests waiting…</span>
+<button id="run" type="button" style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; background: #C6F432; color: #161616; border: 3px solid #FFF4E0; border-radius: 10px; padding: 10px 16px; min-height: 44px; cursor: pointer">▶ run tests</button>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="band" tabindex="0" aria-label="Skills: Playwright, TypeScript, CI pipelines, test coverage, flaky-test hunting, AI evaluation, LLM quality" style="background: #C6F432; border-top: 3px solid #161616; border-bottom: 3px solid #161616; transform: rotate(-1.5deg); margin: 0 -40px; padding: 18px 0; overflow: hidden">
+<div class="mq" aria-hidden="true" style="display: flex; width: max-content; gap: 40px; font-size: 30px; font-weight: 800; white-space: nowrap">
+<span>AI evaluation ✦ LLM quality ✦ Playwright ✦ TypeScript ✦ CI pipelines ✦ Test coverage ✦ Flaky-test hunting ✦</span>
+<span>AI evaluation ✦ LLM quality ✦ Playwright ✦ TypeScript ✦ CI pipelines ✦ Test coverage ✦ Flaky-test hunting ✦</span>
+</div>
+</div>
+
+<section id="projects" style="max-width: 1200px; margin: 0 auto; padding: 110px 32px 40px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.02em; line-height: 1">The eval lab</h2>
+<span style="font-family: 'Space Mono', monospace; font-size: 15px; max-width: 440px">Evals, experiments, and one brave startup.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 28px">
+<div style="grid-column: 1 / -1; background: #C6F432; border: 3px solid #161616; border-radius: 28px; padding: 40px; box-shadow: 10px 10px 0 #161616; transform: rotate(-0.6deg); display: flex; flex-wrap: wrap; gap: 36px">
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700">FEATURED · AI EVAL</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; border: 2px solid #161616; border-radius: 999px; padding: 5px 12px; background: #FFC53D">IN PROGRESS</span>
+</div>
+<h3 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em">Do AI-generated tests test anything?</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">"The test passes" is where most AI test-generation demos stop. But a test with no assertion passes too. My harness has Claude write Playwright tests from user stories, plants a bug for each story, and checks whether the tests pass, stay stable, and actually catch what I hid. Then an LLM judge reviews the tests, and I check the judge against the real runs.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://github.com/milica7/ai-test-gen-evals" class="btn" style="text-decoration: none; font-weight: 800; font-size: 16px; background: #161616; color: #FFF4E0; border: 3px solid #161616; border-radius: 12px; padding: 12px 18px; box-shadow: 5px 5px 0 #FFFFFF">repo ↗</a>
+<a href="ai-test-evals.html" class="btn" style="text-decoration: none; font-weight: 800; font-size: 16px; background: #FFFFFF; border: 3px solid #161616; border-radius: 12px; padding: 12px 18px; box-shadow: 5px 5px 0 #161616">read the write-up →</a>
+</div>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; background: #FFF4E0; border: 3px solid #161616; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; font-family: 'Space Mono', monospace; font-size: 15px">
+<span style="font-weight: 700">early findings · 6 stories, 2 models</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 30px; font-weight: 700">0%</span><span>false confidence from Claude tests with a plain prompt. Every test caught its bug.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; border-top: 2px dashed #161616; padding-top: 12px"><span style="font-size: 30px; font-weight: 700">−1 to −2</span><span>tests broke when I added QA rules to the prompt, even though the code looked cleaner.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; border-top: 2px dashed #161616; padding-top: 12px"><span style="font-size: 30px; font-weight: 700">32/33</span><span>LLM-judge agreement with real mutation runs (κ 0.92). It was fooled once, by a test I wrote to fool it.</span></div>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #161616; border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #161616; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700">AI EVAL</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; border: 2px solid #161616; border-radius: 999px; padding: 5px 12px; background: #FF4F9A; color: #161616">NEXT UP</span>
+</div>
+<h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800">Invoice extraction eval</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500; flex-grow: 1">Measuring how well models pull the right data out of real-world Serbian invoices.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; color: #4A4A4A">LLMs · document AI</span>
+<a href="#" style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; padding: 10px 0">plan ↗</a>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #161616; border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #161616; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700">STARTUP</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; border: 2px solid #161616; border-radius: 999px; padding: 5px 12px; background: #161616; color: #FFF4E0">ARCHIVED</span>
+</div>
+<h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800">KnjigoAI</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500; flex-grow: 1">AI-powered accounting document processing for the Serbian market: a hybrid rules engine + LLM, local-first with Docker and MinIO.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; color: #4A4A4A">LLMs · Docker · MinIO</span>
+<a href="#" style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; padding: 10px 0">case study ↗</a>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #161616; border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #161616; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700">AUTOMATION</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; border: 2px solid #161616; border-radius: 999px; padding: 5px 12px; background: #C6F432; color: #161616">SHIPPED</span>
+</div>
+<h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800">SauceDemo, fully covered</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500; flex-grow: 1">A Playwright suite covering E2E, API, visual, accessibility and performance testing, wired into CI.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; color: #4A4A4A">Playwright · TypeScript · CI</span>
+<a href="#" style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; padding: 10px 0">repo ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 60px 32px 40px">
+<div class="dark" style="background: #161616; color: #FFF4E0; border-radius: 28px; padding: 44px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #C6F432">// how I test AI</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em">Same discipline, new subject.</h2>
+</div>
+<div style="flex: 2 1 480px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; font-size: 17px; line-height: 1.5">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Mono', monospace; font-weight: 700; color: #FF4F9A">01 · ground truth</span><span>Decide what "correct" means before the model answers, not after.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Mono', monospace; font-weight: 700; color: #FFC53D">02 · measure the misses</span><span>Seeded bugs, edge cases and reruns show where it breaks, and how often.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Mono', monospace; font-weight: 700; color: #C6F432">03 · regression-proof</span><span>Turn every finding into a repeatable check, wired into CI like any test suite.</span></div>
+</div>
+</div>
+</section>
+
+<section id="background" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 60px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700">where I come from: 8+ years of QA automation</span>
+<h2 style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.02em; line-height: 1">Things I've made <span style="color: #3A3AF4">less broken</span> lately</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 1 1 300px; background: #FF4F9A; border: 3px solid #161616; border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #161616; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px">#01 / RELEASES</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800">A faster, calmer release process</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500">Rebuilt how releases ship, and put AI only where it earned its place.</p>
+</div>
+<div style="flex: 1 1 300px; background: #FFC53D; border: 3px solid #161616; border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #161616; transform: rotate(1deg); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px">#02 / FLAKINESS</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800">Flaky tests, hunted down</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500">Fewer red builds that lie, so a failure means something again.</p>
+</div>
+<div style="flex: 1 1 300px; background: #FFFFFF; border: 3px solid #161616; border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #161616; transform: rotate(-0.5deg); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px">#03 / COVERAGE</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800">Coverage you can see</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500">Merged TestRail and Playwright data into coverage per service, so the gaps have nowhere to hide.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 110px">
+<div style="background: #FFFFFF; border: 3px dashed #161616; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #3A3AF4">the journey, in public</span>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em">Let's become an eval engineer.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 500">I'm documenting the move from QA to AI evaluation, one carousel at a time: what I learn, what I build, what breaks.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#" class="btn" style="text-decoration: none; font-weight: 800; font-size: 17px; background: #FF4F9A; border: 3px solid #161616; border-radius: 14px; padding: 14px 22px; box-shadow: 6px 6px 0 #161616">TikTok ↗</a>
+<a href="https://www.linkedin.com/in/milica-stanisic/" class="btn" style="text-decoration: none; font-weight: 800; font-size: 17px; background: #C6F432; border: 3px solid #161616; border-radius: 14px; padding: 14px 22px; box-shadow: 6px 6px 0 #161616">LinkedIn ↗</a>
+</div>
+</div>
+</section>
+
+<section id="contact" class="dark" style="background: #3A3AF4; color: #FFFFFF; border-top: 3px solid #161616; padding: 100px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; align-items: flex-start">
+<span style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; background: #C6F432; color: #161616; border: 3px solid #161616; border-radius: 10px; padding: 8px 14px; transform: rotate(-2deg)">expect(you).toSayHi()</span>
+<h2 style="margin: 0; font-size: clamp(40px, 7vw, 96px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; max-width: 900px">Got a model that needs breaking?</h2>
+<a href="mailto:stanisic.milica7@gmail.com" style="color: #FFFFFF; font-size: clamp(22px, 3vw, 36px); font-weight: 800; text-underline-offset: 8px; overflow-wrap: anywhere; max-width: 100%">stanisic.milica7@gmail.com</a>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="https://www.linkedin.com/in/milica-stanisic/" class="btn" style="text-decoration: none; font-weight: 800; font-size: 17px; background: #FFFFFF; color: #161616; border: 3px solid #161616; border-radius: 14px; padding: 14px 22px; box-shadow: 6px 6px 0 #161616">LinkedIn ↗</a>
+<a href="https://github.com/milica7" class="btn" style="text-decoration: none; font-weight: 800; font-size: 17px; background: #FF4F9A; color: #161616; border: 3px solid #161616; border-radius: 14px; padding: 14px 22px; box-shadow: 6px 6px 0 #161616">GitHub ↗</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #161616; color: #FFF4E0; padding: 28px 32px; font-family: 'Space Mono', monospace; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<span>© 2026 Milica · made in Valencia</span>
+<span>tested before production. always.</span>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+  var ran=false, btn=document.getElementById('run'), sum=document.getElementById('summary'), bug=document.getElementById('bug');
+  var marks=document.querySelectorAll('.mark');
+  btn.addEventListener('click',function(){
+    ran=!ran;
+    marks.forEach(function(m,i){
+      var last=i===marks.length-1;
+      m.textContent=!ran?'○ ····':(last?'◐ WIP':'✓ PASS');
+      m.style.color=!ran?'#8A8A8A':(last?'#FFC53D':'#C6F432');
+    });
+    sum.textContent=ran?'3 passed · 1 in progress · 1 bug squashed':'4 tests waiting…';
+    sum.style.color=ran?'#C6F432':'#BDBDBD';
+    btn.textContent=ran?'↺ reset':'▶ run tests';
+    bug.style.transform=ran?'rotate(180deg) scaleY(0.55)':'none';
+  });
+})();
+</script>
+</body>
+</html>

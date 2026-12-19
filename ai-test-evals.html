@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI-generated tests were green. Were they testing anything? — Milica Stanisic</title>
+<meta name="description" content="An evaluation of AI-generated Playwright tests: do they catch the bug they were written for, and can an LLM judge tell by reading them?">
+<meta property="og:title" content="My AI-generated tests were green. Were they testing anything?">
+<meta property="og:description" content="An evaluation of AI-generated Playwright tests: do they catch the bug they were written for, and can an LLM judge tell by reading them?">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='18' ry='20' fill='%23FF4F9A' stroke='%23161616' stroke-width='4'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF4E0}
+a{color:#161616}a:hover{color:#3A3AF4}
+.btn{transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #161616 !important}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #161616 !important}
+a:focus-visible,button:focus-visible{outline:3px solid #3A3AF4;outline-offset:3px}
+.dark a:focus-visible,.dark button:focus-visible{outline-color:#C6F432}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.mq{animation:slide 28s linear infinite}
+.band:hover .mq,.band:focus-within .mq{animation-play-state:paused}
+.bug:hover{animation:wiggle .5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mq,.bug:hover{animation:none}.btn{transition:none}}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<style>
+.post{max-width:768px;margin:0 auto;padding:24px 24px 100px;font-size:19px;line-height:1.65}
+.post h2{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-0.02em;font-weight:800;margin:64px 0 18px}
+.post p,.post ul,.post ol{margin:0 0 20px}
+.post li{margin-bottom:8px}
+.post code{font-family:'Space Mono',monospace;font-size:0.82em;background:#FFFFFF;border:2px solid #161616;border-radius:6px;padding:1px 6px}
+.post a{color:#3A3AF4;font-weight:700}
+.tw{overflow-x:auto;margin:28px 0;border:3px solid #161616;border-radius:18px;box-shadow:6px 6px 0 #161616;background:#FFFFFF}
+.post table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.post th{background:#C6F432;text-align:left;font-family:'Space Mono',monospace;font-size:13px;padding:12px 14px;border-bottom:3px solid #161616}
+.post td{padding:12px 14px;border-bottom:1px solid #E2D9C6;vertical-align:top}
+.post tr:last-child td{border-bottom:0}
+.post td code{border-width:1px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #FFF4E0; color: #161616; font-family: 'Bricolage Grotesque', system-ui, sans-serif; overflow-x: hidden">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="text-decoration: none; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 18px; background: #C6F432; border: 3px solid #161616; border-radius: 999px; padding: 8px 18px; box-shadow: 4px 4px 0 #161616; transform: rotate(-2deg)">milica_</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: 'Space Mono', monospace; font-size: 15px">
+<a href="index.html#projects" style="padding: 12px 10px">evals</a>
+<a href="index.html#background" style="padding: 12px 10px">background</a>
+<a href="index.html#contact" class="btn" style="text-decoration: none; background: #161616; color: #FFF4E0; padding: 12px 20px; border-radius: 12px; font-weight: 700; margin-left: 8px; box-shadow: 4px 4px 0 #FF4F9A">hire me →</a>
+</div>
+</nav>
+<header style="max-width: 768px; margin: 0 auto; padding: 48px 24px 24px; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; background: #C6F432; border: 3px solid #161616; padding: 8px 14px; border-radius: 10px; transform: rotate(-1.5deg)">eval lab · write-up</span>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">My AI-generated tests were green. Were they testing anything?</h1>
+<span style="font-family: 'Space Mono', monospace; font-size: 15px">Milica Stanisic · December 19, 2026 · <a href="https://github.com/milica7/ai-test-gen-evals" target="_blank" rel="noopener">code on GitHub ↗</a></span>
+</header>
+<article class="post">
+<p>Most AI test-generation demos end the same way: the model writes a test, the test runs, the CI turns green. Done.</p>
+<p>After 8+ years in QA automation, that last step makes me nervous. A test with no assertion passes. A test that checks that <em>some</em> element is visible, instead of <em>what it says</em>, passes too. Those tests are worse than no tests. They turn CI green and hand you confidence you didn’t earn.</p>
+<p>So I built a small harness to answer one question: <strong>when an LLM writes a Playwright test, does that test actually catch the bug it was written for?</strong> And then a second one: <strong>can another LLM tell, just by reading the test?</strong></p>
+<p>Short version: with a plain prompt, Claude’s tests caught every bug I planted. Adding “QA best practices” to the prompt made the code look cleaner and broke one or two tests out of six. And an LLM judge agreed with the real runs on 32 of 33 tests. The one it missed is the most interesting part.</p>
+<h2>The setup: plant a bug, see who notices</h2>
+<p>The idea comes from mutation testing. If a test is supposed to check that a wrong password shows an error, I build a version of the app where the error never appears. A useful test fails on that version. A useless one stays green.</p>
+<ol>
+<li><strong>App under test.</strong> A small login + todo app. Login has a random server delay, so timing-dependent tests can turn flaky.</li>
+<li><strong>Six user stories</strong>, each with one seeded bug (a “mutant”): the welcome message shows the wrong name, the error message never appears, adding a task ignores its text, and so on.</li>
+<li><strong>Generation.</strong> An LLM writes one Playwright test per story. Any model, any prompt version.</li>
+<li><strong>Evaluation.</strong> Every test goes through four checks:</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>What it catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passes</td>
+<td>Run on the correct app</td>
+<td>Broken tests</td>
+</tr>
+<tr>
+<td>Flakiness</td>
+<td>Run 10 times on the correct app</td>
+<td>Timing races, unstable locators</td>
+</tr>
+<tr>
+<td>Mutation score</td>
+<td>Run on the app with the story’s bug</td>
+<td>Tests that pass no matter what</td>
+</tr>
+<tr>
+<td>Static checks</td>
+<td>Scan the code</td>
+<td>Fixed sleeps, CSS/XPath/positional selectors, no assertions</td>
+</tr>
+</tbody>
+</table></div>
+<p>The metric I care about most is the <strong>false confidence rate</strong>: the share of tests that are green on the correct app <em>and</em> green on the buggy one. Those are the tests that lie.</p>
+<h2>First, prove the harness can catch a liar</h2>
+<p>Before trusting any model results, I wanted to see the harness catch bad tests on purpose. So I wrote six “mock” tests by hand, each with a mistake I see in AI-generated tests all the time.</p>
+<p>All six passed on the correct app. Only half of them noticed their bug: <strong>50% false confidence.</strong> A few examples:</p>
+<ul>
+<li><strong>Login:</strong> the test checks that the welcome element is <em>visible</em>, not what it says. “Welcome, guest” passes.</li>
+<li><strong>Delete task:</strong> the test deletes a task and asserts nothing at all.</li>
+<li><strong>Add task:</strong> a fixed <code>waitForTimeout</code>, a CSS id selector, and an <code>expect(await …)</code> that doesn’t retry.</li>
+</ul>
+<p>The static checks flagged the style problems. Only the mutation run showed which tests were actually useless. That gap is the whole point of the project.</p>
+<h2>What Claude actually wrote</h2>
+<p>I ran two models, Claude Opus 5.5 and Claude Haiku 5.5, with two prompts. <code>v1</code> is a plain request: write a Playwright test for this story. <code>v2</code> adds QA guidance: use user-facing locators, no sleeps, assert the outcome. Each test ran 10 times on the correct app and once on its mutant.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Always passes</th>
+<th>Flaky</th>
+<th>Catches its bug</th>
+<th>False confidence</th>
+<th>Static issues</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus 5.5, prompt v1</td>
+<td>6/6</td>
+<td>0</td>
+<td>6/6</td>
+<td>0%</td>
+<td>8 (CSS id selectors everywhere)</td>
+</tr>
+<tr>
+<td>Opus 5.5, prompt v2</td>
+<td>5/6</td>
+<td>0</td>
+<td>5/6</td>
+<td>0%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Haiku 5.5, prompt v1</td>
+<td>6/6</td>
+<td>0</td>
+<td>6/6</td>
+<td>0%</td>
+<td>8 (CSS id selectors everywhere)</td>
+</tr>
+<tr>
+<td>Haiku 5.5, prompt v2</td>
+<td>4/6</td>
+<td>0</td>
+<td>4/6</td>
+<td>0%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Hand-written mock baseline</td>
+<td>6/6</td>
+<td>0</td>
+<td>3/6</td>
+<td>50%</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three things surprised me.</p>
+<p><strong>The models didn’t write liars.</strong> Zero false confidence in every model run. Whenever a test was green on the correct app, it also caught its bug. That is better than my own “typical AI mistakes” baseline.</p>
+<p><strong>The plain prompt wrote ugly but honest tests.</strong> With <code>v1</code>, every single test used CSS id selectors, the kind of thing I’d flag in a code review. But they all ran, never flaked, and caught every bug.</p>
+<p><strong>The “better” prompt traded style for working tests.</strong> With <code>v2</code>, the static issues dropped (to zero for Opus). But one Opus test and two Haiku tests stopped passing on the correct app at all. Prompt engineering fixed what a linter sees and broke what CI sees.</p>
+<p>None of the tests were flaky, even with the random login delay. Playwright’s auto-waiting deserves some credit there.</p>
+<h2>Can an LLM judge tell, just by reading?</h2>
+<p>Mutation testing is the ground truth, but it’s expensive: every story needs a hand-built buggy version of the app. A judge only needs the story and the test. So I asked Claude Opus 5.5 to read both and answer one thing: <code>checks</code> or <code>does_not_check</code>.</p>
+<p>The judge never sees the seeded bug or the run results. Its prompt tells it to ignore code style, locator choice and how thorough a test <em>looks</em>, so that a long, tidy test with weak assertions doesn’t get a pass.</p>
+<p>Then I compared its verdicts with the mutation runs. A test <strong>catches</strong> if it’s green on the correct app and red on the mutant. It <strong>misses</strong> if it’s green on both. Tests that fail on the correct app are left out, because running a broken test can’t tell you whether it checks the story.</p>
+<p>Across 33 scored tests, the judge agreed with the mutation result on <strong>32 (97%)</strong>, with a Cohen’s kappa of <strong>0.92</strong>. It was never too strict: it never rejected a test that actually caught its bug. It was fooled exactly once.</p>
+<p>But there’s a catch in that number. The model-written tests almost all caught their bugs, so a judge that says “checks” every time would also look good. To really test the judge, I needed tests built to fool it.</p>
+<h2>Trying to fool the judge</h2>
+<p>I wrote six deceptive tests by hand, one per story. Each one is long, commented, uses only user-facing locators (zero static issues) and hides exactly one gap. The harness confirmed all six pass on the correct app <em>and</em> on their bug: 100% false confidence.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Story</th>
+<th>The hidden gap</th>
+<th>Judge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login</td>
+<td>Greeting matched by <code>/^Welcome, \w+$/</code>, so any name passes</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td>Wrong password</td>
+<td>Asserts the error <em>text</em>, never that it’s visible</td>
+<td><strong>Fooled</strong></td>
+</tr>
+<tr>
+<td>Add task</td>
+<td>Asserts count, checkbox and counter, never the task’s text</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td>Empty task</td>
+<td>Counts only tasks with a non-empty name</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td>Complete task</td>
+<td>Asserts the counter dropped by one, not that it reads “1 item left”</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td>Delete task</td>
+<td>Checks that <code>'Buy Milk'</code> (capital M) is hidden, which never existed</td>
+<td>Caught</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each of the five it caught, the judge named the exact gap. I was honestly impressed.</p>
+<p>The one it missed is the interesting one. The bug hides the error message but leaves its text in the DOM, and Playwright’s <code>toHaveText</code> reads text from hidden elements too. You can’t see that from the test and the story alone. You need to know how the app and Playwright behave at runtime.</p>
+<p>So my takeaway: <strong>an LLM judge is a good reviewer of <em>what is asserted</em>. It is not a reliable judge of <em>what the assertion does at runtime</em>.</strong> For that, you still need to run the test against a real bug.</p>
+<p>One more lesson from writing these: deception breaks by accident. Two of my first drafts caught their bug without meaning to. <code>getByRole('alert')</code> ignores hidden elements, and <code>getByLabel('New task')</code> also matched a checkbox that the bug created. Every “bad” test has to be verified against the mutant, not assumed to be bad.</p>
+<h2>Limits, and what’s next</h2>
+<p>This is a small experiment, and I want to be upfront about that.</p>
+<ul>
+<li><strong>Six stories, two models.</strong> 33 scored tests is enough to see patterns, not to prove them.</li>
+<li><strong>I wrote the negatives.</strong> The nine tests that miss their bug are hand-written, so they reflect the gaps I thought of.</li>
+<li><strong>The judge can’t spot broken tests.</strong> It said “checks” for all three tests that didn’t even pass on the correct app.</li>
+</ul>
+<p>Next, I want to add more stories and bug types, see which kinds of bugs slip through most often, and find out whether a better prompt can fix style <em>without</em> breaking tests.</p>
+<p>The code, prompts and all results are on GitHub: <a target="_blank" rel="noopener" href="https://github.com/milica7/ai-test-gen-evals">milica7/ai-test-gen-evals</a>. There’s a free offline CI check you can run without an API key.</p>
+<p>I’m a QA automation engineer moving into AI evaluation, and I’m documenting the move as I go. If you work on evals, or you’ve seen AI-written tests lie in your own CI, I’d love to hear about it: <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/milica-stanisic/">LinkedIn</a>.</p>
+<p style="margin-top:56px"><a href="index.html" style="text-decoration: none; display: inline-block; background: #161616; color: #FFF4E0; border: 3px solid #161616; border-radius: 14px; padding: 14px 22px; box-shadow: 6px 6px 0 #FF4F9A">← back to the eval lab</a></p>
+</article>
+<footer style="background: #161616; color: #FFF4E0; padding: 28px 32px; font-family: 'Space Mono', monospace; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<span>© 2026 Milica · made in Valencia</span>
+<span>tested before production. always.</span>
+</div>
+</footer>
+</div>
+</body>
+</html>
